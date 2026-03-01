@@ -1,1 +1,65 @@
+# OS
 .DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+client/dist/
+
+# Build / Cache
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Data (용량 큰 raw/preprocessed는 선택적 제외)
+# data/raw/*.csv
+# data/preprocessed/*.pkl
+
+# Logs
+*.log
+logs/
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ML/NLP 모델 파일 (용량 큼)
+*.bin
+*.pt
+*.pth
+*.h5
+*.onnx
+models/checkpoints/
+
+# API Keys (이미 .env 제외)
+*.pem

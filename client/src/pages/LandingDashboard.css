@@ -1,0 +1,125 @@
+.landing-page {
+  max-width: 1100px;
+}
+
+.landing-search {
+  height: 52px !important;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.landing-keywords {
+  height: 44px !important;
+  margin-top: 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+/* 대시보드 섹션 */
+.dashboard-section {
+  margin-top: 2rem;
+}
+
+.dashboard-heading {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1rem;
+}
+
+/* KPI 총 보고서 수 */
+.kpi-total {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem 1.75rem;
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+}
+
+.kpi-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.kpi-label {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin-top: 0.25rem;
+}
+
+/* 퀵 스탯 카드 */
+.quick-stats {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.quick-stat-card {
+  padding: 1rem 1.25rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  min-width: 120px;
+}
+
+.quick-stat-value {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.quick-stat-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+/* 2열 그리드 */
+.dashboard-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 대시보드 카드 */
+.dashboard-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+  margin: 0 0 1rem 0;
+}
+
+.chart-wrap {
+  width: 100%;
+}
+
+.chart-line,
+.chart-pie,
+.chart-bar-h {
+  margin: 0 -8px;
+}
+
+.chart-bar-h .recharts-cartesian-axis-tick-value {
+  font-size: 11px;
+}

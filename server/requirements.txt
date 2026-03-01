@@ -1,0 +1,19 @@
+# Flask
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Environment
+python-dotenv>=1.0.0
+
+# Data
+pandas>=2.0.0
+numpy>=1.24.0
+
+# API (추후 RAG/OpenAI 연동)
+# openai>=1.0.0
+# requests>=2.31.0
+
+# NLP (2단계 이후 추가 예정)
+# transformers>=4.30.0
+# torch>=2.0.0
+# sentence-transformers>=2.2.0

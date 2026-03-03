@@ -14,7 +14,7 @@ export default function App() {
         <Route index element={<LandingPage />} />
         <Route path="map" element={<MapPage />} />
         <Route path="search" element={<SearchResultsPage />} />
-        <Route path="university/:id" element={<UniversityDetailPage />} />
+        <Route path="university/:name" element={<UniversityDetailPage />} />
         <Route path="mypage" element={<MyPage />} />
       </Route>
     </Routes>

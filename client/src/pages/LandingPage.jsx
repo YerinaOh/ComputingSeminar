@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   BarChart,
@@ -17,67 +18,71 @@ import {
 import './WireframePages.css'
 import './LandingDashboard.css'
 
-// 목업 데이터 (추후 API로 교체)
-const TOTAL_REPORTS = 10482
-
-const YEARLY_DATA = [
-  { year: '2012', count: 412 },
-  { year: '2013', count: 498 },
-  { year: '2014', count: 623 },
-  { year: '2015', count: 701 },
-  { year: '2016', count: 789 },
-  { year: '2017', count: 852 },
-  { year: '2018', count: 934 },
-  { year: '2019', count: 987 },
-  { year: '2020', count: 612 },
-  { year: '2021', count: 534 },
-  { year: '2022', count: 891 },
-  { year: '2023', count: 1024 },
-  { year: '2024', count: 1124 },
-]
-
 /* 전문가 스타일: 연세블루 단일 톤 + 회색 계열 */
 const CHART_BLUE = '#003876'
 const CHART_GRAY_SCALE = ['#003876', '#334d6b', '#4a6582', '#5c7590', '#6e849e', '#8b9cad', '#94a3b8', '#cbd5e1', '#e2e8f0']
 
-const COUNTRY_DATA = [
-  { name: '미국', value: 2841, color: CHART_BLUE },
-  { name: '영국', value: 1523, color: CHART_GRAY_SCALE[1] },
-  { name: '독일', value: 1204, color: CHART_GRAY_SCALE[2] },
-  { name: '일본', value: 987, color: CHART_GRAY_SCALE[3] },
-  { name: '호주', value: 876, color: CHART_GRAY_SCALE[4] },
-  { name: '프랑스', value: 754, color: CHART_GRAY_SCALE[5] },
-  { name: '캐나다', value: 612, color: CHART_GRAY_SCALE[6] },
-  { name: '중국', value: 534, color: CHART_GRAY_SCALE[7] },
-  { name: '기타', value: 1151, color: CHART_GRAY_SCALE[8] },
-]
-
-const TOP_UNIVERSITIES = [
-  { name: 'UC Berkeley', count: 342 },
-  { name: 'University of Edinburgh', count: 298 },
-  { name: 'Waseda University', count: 276 },
-  { name: 'University of Sydney', count: 254 },
-  { name: 'LMU Munich', count: 231 },
-  { name: 'King\'s College London', count: 218 },
-  { name: 'University of Melbourne', count: 198 },
-  { name: 'Sciences Po Paris', count: 187 },
-  { name: 'University of British Columbia', count: 176 },
-  { name: 'Peking University', count: 165 },
-]
-
-const QUICK_STATS = [
-  { label: '참여 국가 수', value: '42' },
-  { label: '제휴 대학 수', value: '312' },
-  { label: '평균 파견 기간', value: '5.2개월' },
-]
-
-const RECENT_REVIEWS = [
-  { title: 'UC Berkeley 한 학기 교환 후기', excerpt: '캠퍼스 생활, 수업 난이도, 기숙사 정보까지. 현지에서 느낀 생생한 경험을 공유합니다.', country: '미국', date: '2024.02' },
-  { title: '에든버러 대학교 겨울 단기 프로그램', excerpt: '영국 현지 어학과 문화 체험. 비용과 준비 과정을 상세히 정리했습니다.', country: '영국', date: '2024.01' },
-  { title: '와세다 대학 교환학생 수기', excerpt: '도쿄 생활, 일본어 수업, 아르바이트까지. 일본 유학을 고민한다면 참고하세요.', country: '일본', date: '2023.12' },
-]
+function truncate(str, maxLen) {
+  if (!str || typeof str !== 'string') return ''
+  return str.length <= maxLen ? str : str.slice(0, maxLen) + '…'
+}
 
 export default function LandingPage() {
+  const [dashboard, setDashboard] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let cancelled = false
+    async function fetchDashboard() {
+      try {
+        setError('')
+        const res = await fetch('/api/dashboard')
+        if (!res.ok) throw new Error(`대시보드 조회 실패: ${res.status}`)
+        const data = await res.json()
+        if (!cancelled) setDashboard(data)
+      } catch (e) {
+        if (!cancelled) setError(e.message || '대시보드 데이터를 불러오지 못했습니다.')
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    }
+    fetchDashboard()
+    return () => { cancelled = true }
+  }, [])
+
+  const total = dashboard?.total ?? 0
+  const yearlyData = dashboard?.yearly ?? []
+  const byCountryRaw = dashboard?.byCountry ?? []
+  const countryData = byCountryRaw.map((d, i) => ({
+    name: d.name,
+    value: d.value,
+    color: CHART_GRAY_SCALE[i % CHART_GRAY_SCALE.length],
+  }))
+  if (countryData.length > 0) countryData[0].color = CHART_BLUE
+  const topUniversities = dashboard?.topUniversities ?? []
+  const recentList = dashboard?.recent ?? []
+  const quickStats = [
+    { label: '참여 국가 수', value: String(dashboard?.numCountries ?? '-') },
+    { label: '제휴 대학 수', value: String(dashboard?.numUniversities ?? '-') },
+    { label: '평균 파견 기간', value: '5.2개월' },
+  ]
+
+  if (loading) {
+    return (
+      <div className="wireframe-page landing-page dashboard-page">
+        <p className="dashboard-loading">대시보드 불러오는 중...</p>
+      </div>
+    )
+  }
+  if (error) {
+    return (
+      <div className="wireframe-page landing-page dashboard-page">
+        <p className="dashboard-error">{error}</p>
+      </div>
+    )
+  }
+
   return (
     <div className="wireframe-page landing-page dashboard-page">
       <header className="dashboard-header">
@@ -119,11 +124,11 @@ export default function LandingPage() {
       <section className="dashboard-section">
         <h2 className="dashboard-heading">교환학생 후기 현황</h2>
         <div className="kpi-total">
-          <span className="kpi-value">{TOTAL_REPORTS.toLocaleString()}</span>
+          <span className="kpi-value">{total.toLocaleString()}</span>
           <span className="kpi-label">총 보고서 수</span>
         </div>
         <div className="quick-stats">
-          {QUICK_STATS.map((s) => (
+          {quickStats.map((s) => (
             <div key={s.label} className="quick-stat-card">
               <span className="quick-stat-value">{s.value}</span>
               <span className="quick-stat-label">{s.label}</span>
@@ -138,7 +143,7 @@ export default function LandingPage() {
           <h3 className="dashboard-card-title">연도별 파견 현황</h3>
           <div className="chart-wrap chart-line">
             <ResponsiveContainer width="100%" height={260}>
-              <LineChart data={YEARLY_DATA} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+              <LineChart data={yearlyData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#64748b' }} stroke="#94a3b8" />
                 <YAxis tick={{ fontSize: 12, fill: '#64748b' }} stroke="#94a3b8" />
@@ -154,7 +159,7 @@ export default function LandingPage() {
             <ResponsiveContainer width="100%" height={260}>
               <PieChart margin={{ right: 120 }}>
                 <Pie
-                  data={COUNTRY_DATA}
+                  data={countryData}
                   cx="50%"
                   cy="50%"
                   innerRadius={60}
@@ -164,7 +169,7 @@ export default function LandingPage() {
                   nameKey="name"
                   label={false}
                 >
-                  {COUNTRY_DATA.map((entry, i) => (
+                  {countryData.map((entry, i) => (
                     <Cell key={i} fill={entry.color} />
                   ))}
                 </Pie>
@@ -194,7 +199,7 @@ export default function LandingPage() {
           <div className="chart-wrap chart-bar-h">
             <ResponsiveContainer width="100%" height={320}>
               <BarChart
-                data={TOP_UNIVERSITIES}
+                data={topUniversities}
                 layout="vertical"
                 margin={{ top: 8, right: 24, left: 100, bottom: 8 }}
               >
@@ -213,14 +218,24 @@ export default function LandingPage() {
       <section className="dashboard-section review-cards-section">
         <h3 className="section-title">최근 등록 후기</h3>
         <div className="review-cards-grid">
-          {RECENT_REVIEWS.map((card, i) => (
-            <article key={i} className="review-card">
-              <h4 className="review-card-title">{card.title}</h4>
-              <p className="review-card-excerpt">{card.excerpt}</p>
-              <div className="review-card-meta">{card.country} · {card.date}</div>
-              <a href="#" className="review-card-link">자세히 보기 →</a>
-            </article>
-          ))}
+          {recentList.map((r, i) => {
+            const title = r['제목'] || '(제목 없음)'
+            const uni = (r['대학명'] || '').trim()
+            const endDate = (r['파견종료일'] || r['파견시작일'] || '').slice(0, 7)
+            const excerptText = r['교환대학의 크기, 지리적 위치, 기후 등'] || r['제목'] || ''
+            const excerpt = truncate(excerptText, 80)
+            const detailPath = `/university/${encodeURIComponent(uni)}`
+            return (
+              <article key={i} className="review-card">
+                <h4 className="review-card-title">
+                  <Link to={detailPath}>{title}</Link>
+                </h4>
+                <p className="review-card-excerpt">{excerpt}</p>
+                <div className="review-card-meta">{uni} · {endDate}</div>
+                <Link to={detailPath} className="review-card-link">자세히 보기 →</Link>
+              </article>
+            )
+          })}
         </div>
       </section>
 

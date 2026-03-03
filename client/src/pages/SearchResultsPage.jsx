@@ -1,10 +1,27 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import './WireframePages.css'
 import './LandingDashboard.css'
+import './SearchResultsPage.css'
+
+// 목업 검색 결과 (추후 API 연동)
+const MOCK_RESULTS = [
+  { id: 1, university: 'UC Berkeley', country: '미국', summary: '기숙사 채광 좋고 캠퍼스 생활 만족도 높음. 수업 난이도는 보통.', reportCount: 42 },
+  { id: 2, university: 'University of Edinburgh', country: '영국', summary: '에든버러 날씨·물가 후기 많음. 어학 연수와 교환 동시 고려하기 좋음.', reportCount: 38 },
+  { id: 3, university: 'Waseda University', country: '일본', summary: '도쿄 생활비, 기숙사, 일본어 수업 관련 후기가 풍부함.', reportCount: 31 },
+  { id: 4, university: 'University of Sydney', country: '호주', summary: '호주 생활비·취업·캠퍼스 위치에 대한 실질적 정보가 많음.', reportCount: 28 },
+  { id: 5, university: 'LMU Munich', country: '독일', summary: '독일어 수업, 기숙사, 유럽 여행 팁이 자주 언급됨.', reportCount: 24 },
+]
+
+const FILTER_COUNTRIES = ['전체', '미국', '영국', '일본', '독일', '호주', '프랑스']
 
 export default function SearchResultsPage() {
+  const [query, setQuery] = useState('')
+  const [countryFilter, setCountryFilter] = useState('전체')
+  const [sortBy, setSortBy] = useState('relevance')
+
   return (
     <div className="search-page">
-      {/* 검색 포털 영역 (메인 검색 화면) */}
       <section className="search-portal">
         <div className="search-portal-inner">
           <label htmlFor="portal-search" className="search-portal-label">교환학생 후기 검색</label>
@@ -18,6 +35,8 @@ export default function SearchResultsPage() {
               className="search-portal-input"
               placeholder="예: UC Berkeley 기숙사 후기, 영국 생활비, 도쿄 어학연수"
               autoComplete="off"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
             />
             <button type="submit" className="search-portal-btn">검색</button>
           </form>
@@ -35,14 +54,59 @@ export default function SearchResultsPage() {
         </div>
       </section>
 
-      {/* 검색 결과 영역 */}
       <section className="search-results-section">
-        <h2 className="search-results-heading">검색 결과</h2>
-        <div className="wireframe-list">
-          <div className="wireframe list-item">대학 카드 1 — AI 한 줄 평 + 아이콘</div>
-          <div className="wireframe list-item">대학 카드 2 — AI 한 줄 평 + 아이콘</div>
-          <div className="wireframe list-item">대학 카드 3 — AI 한 줄 평 + 아이콘</div>
+        <div className="search-results-header">
+          <h2 className="search-results-heading">검색 결과</h2>
+          <span className="search-results-count">총 {MOCK_RESULTS.length}건</span>
         </div>
+
+        <div className="search-filters">
+          <div className="search-filter-group">
+            <span className="search-filter-label">국가</span>
+            <div className="search-filter-pills">
+              {FILTER_COUNTRIES.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className={`search-filter-pill ${countryFilter === c ? 'active' : ''}`}
+                  onClick={() => setCountryFilter(c)}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="search-filter-group">
+            <span className="search-filter-label">정렬</span>
+            <select
+              className="search-sort-select"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+            >
+              <option value="relevance">관련도 순</option>
+              <option value="latest">최신순</option>
+              <option value="reports">후기 많은 순</option>
+            </select>
+          </div>
+        </div>
+
+        <ul className="search-result-list">
+          {MOCK_RESULTS.map((item) => (
+            <li key={item.id} className="search-result-card">
+              <div className="search-result-main">
+                <h3 className="search-result-title">
+                  <Link to={`/university/${item.id}`} className="search-result-title-link">
+                    {item.university}
+                  </Link>
+                </h3>
+                <span className="search-result-country">{item.country}</span>
+                <p className="search-result-summary">{item.summary}</p>
+                <span className="search-result-meta">후기 {item.reportCount}건</span>
+              </div>
+              <Link to={`/university/${item.id}`} className="search-result-cta">자세히 보기 →</Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   )

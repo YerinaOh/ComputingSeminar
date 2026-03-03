@@ -1,0 +1,231 @@
+.mypage {
+  max-width: 720px;
+}
+
+.mypage-header {
+  margin-bottom: 1.5rem;
+}
+
+.mypage-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #003876;
+  margin: 0;
+}
+
+.mypage-section {
+  margin-top: 2rem;
+}
+
+.mypage-section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 1rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #E5A800;
+}
+
+/* 프로필 카드 */
+.mypage-profile .profile-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #e2e4e8;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #003876 0%, #004a99 100%);
+  color: #fff;
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  min-width: 0;
+}
+
+.profile-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 0.25rem 0;
+}
+
+.profile-email {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0 0 0.5rem 0;
+}
+
+.profile-desc {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* 카드 리스트 */
+.mypage-card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mypage-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #e2e4e8;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mypage-card:hover {
+  border-color: #003876;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.mypage-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.mypage-card-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.mypage-card-title a {
+  color: #003876;
+  text-decoration: none;
+}
+
+.mypage-card-title a:hover {
+  text-decoration: underline;
+  color: #E5A800;
+}
+
+.mypage-card-meta {
+  display: block;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+}
+
+.mypage-card-status {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.mypage-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.mypage-card-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #003876;
+  text-decoration: none;
+}
+
+.mypage-card-link:hover {
+  text-decoration: underline;
+  color: #E5A800;
+}
+
+.mypage-card-btn-ghost {
+  padding: 0.25rem 0.5rem;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.mypage-card-btn-ghost:hover {
+  color: #003876;
+}
+
+/* 빈 상태 */
+.mypage-empty {
+  padding: 2rem;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #e2e8f0;
+  border-radius: 12px;
+}
+
+.mypage-empty p {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.mypage-empty-cta {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #003876;
+  text-decoration: none;
+  border: 1px solid #003876;
+  background: #fff;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mypage-empty-cta:hover {
+  background: #003876;
+  color: #fff;
+}
+
+.mypage-empty .btn-primary {
+  border: none;
+  background: #003876;
+  color: #fff;
+}
+
+.mypage-empty .btn-primary:hover {
+  background: #004a99;
+}
+
+.mypage-section-footer {
+  margin-top: 1rem;
+}
+
+.mypage-btn-primary {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #003876;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.mypage-btn-primary:hover {
+  background: #004a99;
+}

@@ -94,12 +94,17 @@ export default function LandingPage() {
       {/* 빠른 이동: 지도 + 인기 국가 */}
       <section className="dashboard-section dashboard-shortcuts">
         <Link to="/map" className="shortcut-card shortcut-card-map">
-          <span className="shortcut-card-icon">🗺️</span>
-          <span className="shortcut-card-title">파견 지역 보기</span>
+          <div className="shortcut-card-header">
+            <span className="shortcut-card-icon">🗺️</span>
+            <span className="shortcut-card-title">파견 지역 보기</span>
+          </div>
           <span className="shortcut-card-desc">지도에서 전 세계 파견 대학을 확인하세요</span>
         </Link>
         <div className="shortcut-card shortcut-card-links">
-          <span className="shortcut-card-label">인기 파견국 빠른 이동</span>
+          <div className="shortcut-card-header">
+            <span className="shortcut-card-icon">🌍</span>
+            <span className="shortcut-card-title">인기 파견국 빠른 이동</span>
+          </div>
           <div className="shortcut-links">
             <Link to="/search" className="shortcut-link-pill">미국</Link>
             <Link to="/search" className="shortcut-link-pill">영국</Link>

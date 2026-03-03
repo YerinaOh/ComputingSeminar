@@ -1,56 +1,108 @@
-.layout {
+/* 연세대 스타일 앱 쉘 - 좌측 사이드바(연세블루) + 메인(밝은 배경) */
+.app-shell {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  background: #f5f6f8;
 }
 
-.layout-header {
+/* 좌측 사이드바 - 연세 블루 */
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: #003876;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0;
+  border-radius: 0 16px 16px 0;
+}
+
+.sidebar-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 1rem 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 0.75rem;
+}
+
+.sidebar-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1.5rem;
-  border-bottom: 1px solid #ddd;
-  background: #fff;
-}
-
-.layout-title {
-  font-weight: 600;
-  color: #333;
-  text-decoration: none;
-}
-
-.layout-nav {
-  display: flex;
-  gap: 1.25rem;
-}
-
-.layout-nav a {
-  color: #555;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
   font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
 }
 
-.layout-nav a:hover {
-  color: #0066cc;
+.sidebar-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
-.layout-nav a.active {
-  color: #0066cc;
-  font-weight: 600;
+.sidebar-link.active {
+  color: #1e293b;
+  background: #E5A800;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.layout-main {
-  flex: 1;
-  padding: 1.5rem;
+.sidebar-link svg {
+  flex-shrink: 0;
+  opacity: 0.9;
 }
 
-/* 와이어프레임 공통 */
-.wireframe {
-  border: 1px dashed #999;
-  background: #f9f9f9;
-  color: #666;
+.sidebar-link.active svg {
+  color: #1e293b;
+}
+
+.sidebar-footer {
+  padding: 1rem 1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: auto;
+}
+
+.sidebar-icon-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.875rem;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.sidebar-icon-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 메인 콘텐츠 영역 */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 1.5rem;
+  overflow: auto;
+  background: #f5f6f8;
+}
+
+/* 레이아웃 내 공통 (와이어프레임용) */
+.layout .wireframe {
+  border: 1px solid #e2e4e8;
+  background: #fff;
+  color: #64748b;
 }
